@@ -149,7 +149,7 @@
     </mj-section>
     <mj-section background-color="#ffd100" padding="8px 0 30px">
       <mj-column>
-        <mj-text align="center" font-size="13px" line-height="20px" color="#0b2470" padding="8px 32px 12px"><strong>Pedidos corporativos:</strong> Barbara Flores · delivery@supercarnes.com</mj-text>
+        <mj-text align="center" font-size="13px" line-height="20px" color="#0b2470" padding="8px 32px 12px"><strong>Pedidos corporativos:</strong> delivery@supercarnes.com</mj-text>
         <mj-text align="center" font-size="11px" line-height="16px" color="#4a4630" padding="0 40px">Precios no incluyen ITBMS. Los productos pueden variar según disponibilidad de marcas y sabores y, de ser necesario, se reemplazan por alternativas similares. Precios y contenido sujetos a cambio.</mj-text>
       </mj-column>
     </mj-section>
