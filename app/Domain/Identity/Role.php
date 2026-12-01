@@ -13,9 +13,11 @@ enum Role: string
     public function allows(string $permission): bool
     {
         $permissions = match ($this) {
-            self::Admin => ['identity.manage', 'campaign.approve', 'campaign.send'],
-            self::Approver => ['campaign.approve', 'campaign.send'],
-            default => [],
+            self::Admin => ['identity.manage', 'campaign.approve', 'campaign.send', 'contacts.view', 'contacts.manage', 'newsletter.edit', 'reports.view'],
+            self::Marketing => ['contacts.view', 'contacts.manage', 'newsletter.edit', 'reports.view'],
+            self::Branch => ['contacts.view', 'reports.view'],
+            self::Approver => ['campaign.approve', 'campaign.send', 'contacts.view', 'reports.view'],
+            self::Analyst => ['reports.view'],
         };
 
         return in_array($permission, $permissions, true);

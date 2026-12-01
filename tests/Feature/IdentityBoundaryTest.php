@@ -16,10 +16,12 @@ class IdentityBoundaryTest extends TestCase
         $this->post('/register')->assertNotFound();
     }
 
-    public function test_administrator_must_enroll_in_totp_before_accessing_dashboard(): void
+    public function test_administrator_can_access_the_panel_without_enrolling_in_totp(): void
     {
         $user = User::factory()->create(['role' => 'admin']);
-        $this->actingAs($user)->get('/dashboard')->assertRedirect(route('security.edit'));
+        $this->actingAs($user)->get('/dashboard')->assertOk();
+        $this->get('/users')->assertOk();
+        $this->get('/branches')->assertOk();
     }
 
     public function test_analyst_cannot_list_users(): void

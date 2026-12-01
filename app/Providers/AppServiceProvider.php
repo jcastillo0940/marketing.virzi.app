@@ -30,6 +30,13 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         Gate::define('identity.manage', fn (User $user) => $user->allows('identity.manage'));
+        Gate::define('contacts.view', fn (User $user) => $user->allows('contacts.view'));
+        Gate::define('contacts.manage', fn (User $user) => $user->allows('contacts.manage'));
+        Gate::define('newsletter.edit', fn (User $user) => $user->allows('newsletter.edit'));
+        Gate::define('newsletter.view', fn (User $user) => $user->allows('newsletter.edit') || $user->allows('campaign.approve'));
+        Gate::define('campaign.approve', fn (User $user) => $user->allows('campaign.approve'));
+        Gate::define('campaign.send', fn (User $user) => $user->allows('campaign.send'));
+        Gate::define('reports.view', fn (User $user) => $user->allows('reports.view'));
         Event::listen(Login::class, function (Login $event): void {
             if ($event->user instanceof User) {
                 DB::table('audit_logs')->insert([

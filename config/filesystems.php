@@ -2,6 +2,8 @@
 
 return [
 
+    'newsletter_media_disk' => env('NEWSLETTER_MEDIA_DISK', 'local'),
+
     /*
     |--------------------------------------------------------------------------
     | Default Filesystem Disk

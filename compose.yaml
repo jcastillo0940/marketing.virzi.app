@@ -13,8 +13,7 @@ x-app: &app
         CACHE_STORE: redis
         QUEUE_CONNECTION: redis
         SESSION_DRIVER: database
-        MAIL_MAILER: smtp
-        EMAIL_LIVE_SEND_ENABLED: 'false'
+        MAIL_MAILER: mailpit
     networks: [private]
     depends_on:
         mysql:
@@ -86,9 +85,25 @@ services:
                 'php',
                 'artisan',
                 'queue:work',
-                '--queue=default,events,imports,campaigns,mail,automation,analytics,maintenance',
+                '--queue=events,imports,maintenance,default,automation,analytics',
                 '--timeout=60',
             ]
+        stop_grace_period: 75s
+    campaign-worker:
+        <<: *app
+        command:
+            [
+                'php',
+                'artisan',
+                'queue:work',
+                '--queue=campaigns',
+                '--timeout=60',
+            ]
+        stop_grace_period: 75s
+    mail-worker:
+        <<: *app
+        command:
+            ['php', 'artisan', 'queue:work', '--queue=mail', '--timeout=60']
         stop_grace_period: 75s
     scheduler:
         <<: *app

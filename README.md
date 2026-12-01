@@ -21,13 +21,13 @@ Requisitos: Docker Desktop o Docker Engine con Compose y contenedores Linux.
     docker compose exec app php artisan identity:create-admin
     ```
 
-4. Abre http://localhost:8080 e inicia sesión. Confirma tu contraseña y activa TOTP en Seguridad mediante una aplicación autenticadora. Guarda los códigos de recuperación en un lugar seguro.
+4. Abre http://localhost:8080 e inicia sesión. Si deseas activar TOTP, puedes hacerlo en Seguridad con una aplicación autenticadora. Guarda los códigos de recuperación en un lugar seguro.
 5. Abre http://localhost:8025 para consultar el correo capturado por Mailpit.
 
 Para ejecutar las pruebas del backend dentro del contenedor:
 
 ```sh
-docker compose exec -e APP_ENV=testing app composer test
+docker compose exec -e APP_ENV=testing -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: -e CACHE_STORE=array -e SESSION_DRIVER=array -e QUEUE_CONNECTION=sync -e MAIL_MAILER=array app composer test
 ```
 
 Para validar el frontend con Node 24 LTS y PHP disponibles:

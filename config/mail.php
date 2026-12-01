@@ -37,6 +37,14 @@ return [
 
     'mailers' => [
 
+        'mailpit' => [
+            'transport' => 'smtp',
+            'host' => 'mailpit',
+            'port' => 1025,
+            'timeout' => null,
+            'local_domain' => env('APP_URL', 'http://localhost'),
+        ],
+
         'smtp' => [
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME'),

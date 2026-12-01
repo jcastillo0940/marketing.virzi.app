@@ -1,0 +1,12 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-11-27-user-access-management.md
+
+- Ruling: stay on the current `master` checkout and do not commit — `.git` is read-only under the workspace permission profile, and this implementation depends on the existing uncommitted SC Marketing files — cost if wrong: the work remains uncommitted and shares a checkout, so it must be reviewed before integration.
+- Ruling: use a manual plan ledger and task briefs — the prescribed helpers are Bash scripts and this Windows session has no WSL distribution or Python runtime — cost if wrong: manual briefs can drift from the plan; keep them short and compare each against the saved plan before coding.
+- Pre-flight interface: Task 1 produces `User::$is_active` and active-session enforcement; Task 3 consumes them for suspension/reactivation and login rules. Same field name and default (`true`) agree.
+- Pre-flight interface: Task 2 produces `users`, `filters`, `roles`, and `flash` Inertia props; Task 4 consumes that exact page contract. The plan currently agrees.
+- Pre-flight: Tasks 1-3 modify authorization/session behavior consumed by all authenticated routes; `EnsureActiveAccount` will live in the web middleware stack after session startup and must continue public verification/reset requests as guest.
+- Task 1: complete; migration/model active state, Fortify login enforcement, middleware session invalidation, and focused feature tests pass.
+- Task 2: complete; admin-only searched/paginated directory, safe props, five fixed role descriptions, and shared flash messages implemented.
+- Task 3: complete for the designed slice; invites, normalization/domain rule, role/email update, verification reset, status transitions, last-admin guard, session revocation, sanitized audit, and mail-throttle warning covered. Full relational permission catalog and branch scopes remain separate future work.
+- Task 4: implemented and frontend checks/build pass; browser-based visual review and live Mailpit invite inspection remain pending.
+- Task 5: completed checks: `composer test` 139/783; Pint and PHPStan 0 errors; `npm run check`, `npm run types:check`, `npm run build`, Compose config and `git diff --check` pass. MySQL migration 002400 applied; local stack healthy at 8083 with Mailpit at 8025. BuildKit EOF/WSL memory interruption was recovered by rebuilding `app`/`nginx` separately and restarting Compose.

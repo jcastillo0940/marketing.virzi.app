@@ -1,8 +1,13 @@
 FROM node:24-bookworm-slim AS node-runtime
 
+FROM node:24-bookworm-slim AS mjml-runtime
+WORKDIR /opt/mjml
+COPY tools/mjml/package.json tools/mjml/package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund
+
 FROM php:8.4-fpm-trixie AS php-base
-RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -o Dpkg::Options::=--force-confold install -y --no-install-recommends libzip-dev unzip \
-    && docker-php-ext-install pdo_mysql pcntl posix zip \
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -o Dpkg::Options::=--force-confold install -y --no-install-recommends libzip-dev libsqlite3-dev unzip \
+    && docker-php-ext-install pdo_mysql pdo_sqlite pcntl posix zip \
     && pecl install redis-6.2.0 && docker-php-ext-enable redis \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -21,6 +26,8 @@ RUN npm ci --no-audit --no-fund && RAYON_NUM_THREADS=2 npm run build
 
 FROM php-base AS development
 COPY --chown=www-data:www-data . .
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=mjml-runtime --chown=www-data:www-data /opt/mjml/node_modules /var/www/tools/mjml/node_modules
 USER www-data
 COPY --from=assets --chown=www-data:www-data /var/www/public/build public/build
 RUN COMPOSER_MAX_PARALLEL_HTTP=4 composer install --no-interaction --prefer-dist
@@ -28,6 +35,8 @@ RUN COMPOSER_MAX_PARALLEL_HTTP=4 composer install --no-interaction --prefer-dist
 FROM php-base AS production
 COPY --from=build --chown=www-data:www-data /var/www .
 COPY --from=assets --chown=www-data:www-data /var/www/public/build public/build
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
+COPY --from=mjml-runtime --chown=www-data:www-data /opt/mjml/node_modules /var/www/tools/mjml/node_modules
 USER www-data
 
 FROM nginx:alpine AS nginx
