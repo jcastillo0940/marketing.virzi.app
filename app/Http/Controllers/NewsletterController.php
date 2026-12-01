@@ -210,10 +210,10 @@ class NewsletterController extends Controller
             'ab_duration_minutes' => ['exclude_unless:ab_enabled,true', 'required', 'integer', 'between:15,1440'],
             'ab_metric' => ['exclude_unless:ab_enabled,true', 'required', Rule::in(['manual', 'click_rate'])],
             'ab_variant_b' => ['required_if:ab_enabled,true', 'array:subject,preheader,heading,body,link_url,link_label'],
-            'ab_variant_b.subject' => ['required_if:ab_enabled,true', 'string', 'max:150', 'not_regex:/[\x00-\x1f\x7f]/'],
+            'ab_variant_b.subject' => ['required_if:ab_enabled,true', 'nullable', 'string', 'max:150', 'not_regex:/[\x00-\x1f\x7f]/'],
             'ab_variant_b.preheader' => ['nullable', 'string', 'max:180', 'not_regex:/[\x00-\x1f\x7f]/'],
-            'ab_variant_b.heading' => ['required_if:ab_enabled,true', 'string', 'max:160'],
-            'ab_variant_b.body' => ['required_if:ab_enabled,true', 'string', 'max:12000'],
+            'ab_variant_b.heading' => ['required_if:ab_enabled,true', 'nullable', 'string', 'max:160'],
+            'ab_variant_b.body' => ['required_if:ab_enabled,true', 'nullable', 'string', 'max:12000'],
             'ab_variant_b.link_url' => ['nullable', 'required_with:ab_variant_b.link_label', 'string', 'url:https', 'max:2048'],
             'ab_variant_b.link_label' => ['nullable', 'required_with:ab_variant_b.link_url', 'string', 'max:80'],
         ]);
