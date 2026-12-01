@@ -56,6 +56,83 @@ Artisan::command('identity:create-admin', function (): int {
     return 0;
 })->purpose('Crear un administrador de SC Marketing de forma interactiva');
 
+Artisan::command('audience:record-consent
+    {list : ID de la lista}
+    {--tag=* : Nombre exacto de una etiqueta; incluye contactos con cualquiera de ellas}
+    {--all : Incluye todos los contactos}
+    {--source= : Origen del consentimiento}
+    {--evidence= : Evidencia verificable del consentimiento}
+    {--notice= : Versión del aviso de privacidad o términos}
+    {--actor= : Correo del usuario que autoriza el registro}
+    {--dry-run : Solo cuenta, no escribe}', function (): int {
+    $list = DB::table('lists')->where('id', (int) $this->argument('list'))->first();
+    $tags = array_values(array_filter((array) $this->option('tag')));
+    $input = [
+        'source' => trim((string) $this->option('source')),
+        'evidence' => trim((string) $this->option('evidence')),
+        'notice' => trim((string) $this->option('notice')),
+    ];
+    $validator = Validator::make($input, [
+        'source' => ['required', 'string', 'max:120'],
+        'evidence' => ['required', 'string', 'min:20', 'max:2000'],
+        'notice' => ['required', 'string', 'max:40'],
+    ]);
+    if ($list === null || $validator->fails() || ($tags === [] && ! $this->option('all'))) {
+        $this->error($list === null ? 'La lista no existe.' : ($validator->errors()->first() ?: 'Indica --tag o --all.'));
+
+        return 1;
+    }
+    $actorId = $this->option('actor') === null ? null
+        : DB::table('users')->where('email', Str::lower((string) $this->option('actor')))->value('id');
+    if ($this->option('actor') !== null && $actorId === null) {
+        $this->error('No existe un usuario con ese correo.');
+
+        return 1;
+    }
+
+    $query = DB::table('contacts')
+        ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('suppression_entries')->whereColumn('suppression_entries.email_key', 'contacts.email_key'))
+        ->whereNotExists(fn ($q) => $q->selectRaw('1')->from('subscriptions')->whereColumn('subscriptions.contact_id', 'contacts.id')
+            ->where('subscriptions.list_id', $list->id)->whereIn('subscriptions.status', ['subscribed', 'unsubscribed']));
+    if ($tags !== []) {
+        $tagIds = DB::table('tags')->whereIn('name', $tags)->whereNull('archived_at')->pluck('id');
+        if ($tagIds->count() !== count(array_unique($tags))) {
+            $this->error('Alguna etiqueta no existe o está archivada.');
+
+            return 1;
+        }
+        $query->whereExists(fn ($q) => $q->selectRaw('1')->from('contact_tags')->whereColumn('contact_tags.contact_id', 'contacts.id')->whereIn('contact_tags.tag_id', $tagIds));
+    }
+
+    $total = (clone $query)->count();
+    $this->info("{$total} contacto(s) recibirán consentimiento en «{$list->name}». Se omiten bajas y supresiones.");
+    if ($this->option('dry-run') || $total === 0) {
+        return 0;
+    }
+
+    $recorded = 0;
+    $query->orderBy('contacts.id')->select(['contacts.id', 'contacts.email_key'])->chunkById(500, function ($contacts) use ($list, $input, $actorId, &$recorded): void {
+        DB::transaction(function () use ($contacts, $list, $input, $actorId, &$recorded): void {
+            $time = now();
+            DB::table('subscriptions')->upsert($contacts->map(fn ($c) => [
+                'list_id' => $list->id, 'contact_id' => $c->id, 'email_key' => $c->email_key,
+                'status' => 'subscribed', 'created_at' => $time, 'updated_at' => $time,
+            ])->all(), ['list_id', 'contact_id'], ['email_key', 'status', 'updated_at']);
+            DB::table('contact_consents')->insert($contacts->map(fn ($c) => [
+                'list_id' => $list->id, 'contact_id' => $c->id, 'actor_id' => $actorId, 'email_key' => $c->email_key,
+                'status' => 'subscribed', 'source' => $input['source'], 'evidence' => $input['evidence'],
+                'notice_version' => $input['notice'], 'created_at' => $time,
+            ])->all());
+            $recorded += $contacts->count();
+        });
+    }, 'contacts.id', 'id');
+
+    DB::table('audit_logs')->insert(['actor_id' => $actorId, 'action' => 'audience.bulk_consent_recorded', 'created_at' => now()]);
+    $this->info("Consentimiento registrado para {$recorded} contacto(s).");
+
+    return 0;
+})->purpose('Registrar en bloque un consentimiento documentado para contactos de una lista');
+
 Artisan::command('identity:revoke-sessions {user : ID de la cuenta}', function (): int {
     $user = User::query()->find($this->argument('user'));
 
