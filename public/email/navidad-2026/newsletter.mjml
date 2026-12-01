@@ -116,6 +116,38 @@
       </mj-column>
     </mj-section>
 
+    <!-- Roscas especiales -->
+    <mj-section background-color="#ffffff" padding="36px 0 6px">
+      <mj-column>
+        <mj-text align="center" mj-class="kicker" color="#c8102e" padding="0 32px 8px">RECIÉN HORNEADAS</mj-text>
+        <mj-text align="center" mj-class="serif" font-size="30px" line-height="36px" color="#0b1f4d" padding="0 32px 6px">Roscas especiales</mj-text>
+        <mj-text align="center" font-size="14px" line-height="21px" color="#5a6480" padding="0 40px 8px">Rellenas y listas para compartir en la mesa navideña.</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#ffffff" padding="8px 20px 30px">
+      <mj-column width="33.33%" padding="0 6px 16px" inner-background-color="#f7f0e4" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/rosca-jamon-queso.jpg" alt="Rosca Especial Jamón y Queso" href="https://supercarnes.com/albrook/rosca-especial-jamon-y-queso-1-28kg-2020000004172" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="serif" font-weight="700" font-size="17px" line-height="21px" color="#0b1f4d" height="42px" padding="14px 14px 2px">Rosca Especial Jamón y Queso</mj-text>
+        <mj-text font-size="12px" line-height="17px" color="#6b7590" padding="0 14px 8px">1.28 kg</mj-text>
+        <mj-text font-size="24px" font-weight="800" line-height="28px" color="#0b2470" padding="0 14px 10px">B/. 9.25</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/rosca-especial-jamon-y-queso-1-28kg-2020000004172" width="100%" font-size="14px" inner-padding="11px 16px" padding="0 14px 16px">Comprar</mj-button>
+      </mj-column>
+      <mj-column width="33.33%" padding="0 6px 16px" inner-background-color="#f7f0e4" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/rosca-pollo.jpg" alt="Rosca Rellena de Pollo" href="https://supercarnes.com/albrook/rosca-rellena-de-pollo-2020000063377" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="serif" font-weight="700" font-size="17px" line-height="21px" color="#0b1f4d" height="42px" padding="14px 14px 2px">Rosca Rellena de Pollo</mj-text>
+        <mj-text font-size="12px" line-height="17px" color="#6b7590" padding="0 14px 8px">Marcela</mj-text>
+        <mj-text font-size="24px" font-weight="800" line-height="28px" color="#0b2470" padding="0 14px 10px">B/. 9.95</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/rosca-rellena-de-pollo-2020000063377" width="100%" font-size="14px" inner-padding="11px 16px" padding="0 14px 16px">Comprar</mj-button>
+      </mj-column>
+      <mj-column width="33.33%" padding="0 6px 16px" inner-background-color="#f7f0e4" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/rosca-pizza.jpg" alt="Rosca Pizza" href="https://supercarnes.com/albrook/rosca-pizza-marcela-1135-g-2020000005315" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="serif" font-weight="700" font-size="17px" line-height="21px" color="#0b1f4d" height="42px" padding="14px 14px 2px">Rosca Pizza</mj-text>
+        <mj-text font-size="12px" line-height="17px" color="#6b7590" padding="0 14px 8px">Marcela 1,135 g</mj-text>
+        <mj-text font-size="24px" font-weight="800" line-height="28px" color="#0b2470" padding="0 14px 10px">B/. 9.25</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/rosca-pizza-marcela-1135-g-2020000005315" width="100%" font-size="14px" inner-padding="11px 16px" padding="0 14px 16px">Comprar</mj-button>
+      </mj-column>
+    </mj-section>
+
     <!-- Canasta personalizada -->
     <mj-section background-color="#0b2470" padding="0">
       <mj-column width="56%" vertical-align="middle" padding="32px 0">
