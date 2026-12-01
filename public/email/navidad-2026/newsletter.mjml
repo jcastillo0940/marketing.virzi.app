@@ -1,290 +1,116 @@
 <mjml>
   <mj-head>
     <mj-title>Súper Canastas Navideñas 2026 · Super Carnes</mj-title>
-    <mj-preview>Regale una Navidad completa: seis canastas listas desde B/. 9.95 o arme la suya a su medida.</mj-preview>
+    <mj-preview>Seis canastas listas desde B/. 9.95. Pídala hoy por WhatsApp o en línea.</mj-preview>
     <mj-attributes>
       <mj-all font-family="Montserrat, Arial, Helvetica, sans-serif"></mj-all>
-      <mj-text padding="0 40px" color="#33405e" font-size="15px" line-height="24px"></mj-text>
+      <mj-text padding="0 32px" color="#33405e" font-size="15px" line-height="23px"></mj-text>
       <mj-section padding="0"></mj-section>
-      <mj-class name="kicker" font-size="12px" font-weight="800" letter-spacing="2px" line-height="18px" padding="0 40px 8px"></mj-class>
+      <mj-class name="kicker" font-size="11px" font-weight="800" letter-spacing="1.6px" line-height="16px"></mj-class>
       <mj-class name="serif" font-family="Georgia, 'Times New Roman', Times, serif"></mj-class>
-      <mj-class name="pill" background-color="#ffd100" color="#0b2470" font-weight="800" border-radius="40px" inner-padding="10px 26px"></mj-class>
-      <mj-class name="cta" background-color="#ffd100" color="#0b2470" font-size="15px" font-weight="700" border-radius="30px" inner-padding="14px 30px"></mj-class>
+      <mj-class name="btn-yellow" background-color="#ffd100" color="#0b2470" font-size="15px" font-weight="800" border-radius="30px" inner-padding="14px 30px"></mj-class>
+      <mj-class name="btn-navy" background-color="#0b2470" color="#ffffff" font-size="15px" font-weight="700" border-radius="30px" inner-padding="13px 26px"></mj-class>
+      <mj-class name="btn-ghost" background-color="#0b2470" color="#ffffff" border="2px solid #ffffff" font-size="14px" font-weight="700" border-radius="30px" inner-padding="11px 24px"></mj-class>
     </mj-attributes>
   </mj-head>
   <mj-body background-color="#e9e3d8" width="600px">
 
     <!-- Portada -->
-    <mj-section background-color="#0b2470" padding="30px 0 0">
+    <mj-section background-color="#0b2470" padding="28px 0 0">
       <mj-column>
-        <mj-image src="https://marketing.virzi.app/email/navidad-2026/logo.png" alt="Super Carnes" width="120px" padding="0 0 14px"></mj-image>
-        <mj-text mj-class="serif" align="center" font-style="italic" font-size="34px" line-height="38px" color="#f2c79b" padding="0 40px">Súper</mj-text>
-        <mj-text mj-class="serif" align="center" font-weight="700" font-size="50px" line-height="54px" color="#ffffff" padding="0 30px">Canastas Navideñas</mj-text>
-        <mj-text align="center" font-size="13px" letter-spacing="4px" color="#f2c79b" padding="12px 40px 0">——— ✦ ———</mj-text>
-        <mj-text align="center" color="#dfe5f7" padding="10px 40px 22px">Catálogo 2026 · Empresas, clientes y familia</mj-text>
-        <mj-image src="https://marketing.virzi.app/email/navidad-2026/portada.jpg" alt="Súper Canastas Navideñas desde B/. 9.95" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" width="600px" padding="0"></mj-image>
-        <mj-text align="center" mj-class="kicker" color="#ffd100" padding="26px 40px 8px">DESDE</mj-text>
-        <mj-button mj-class="pill" font-size="34px" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 0 20px">B/. 9.95</mj-button>
-        <mj-button mj-class="cta" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 0 34px">Pedir por WhatsApp</mj-button>
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/logo.png" alt="Super Carnes" width="110px" padding="0 0 12px"></mj-image>
+        <mj-text mj-class="serif" align="center" font-style="italic" font-size="32px" line-height="36px" color="#f2c79b">Súper</mj-text>
+        <mj-text mj-class="serif" align="center" font-weight="700" font-size="48px" line-height="52px" color="#ffffff" padding="0 24px">Canastas Navideñas</mj-text>
+        <mj-text align="center" mj-class="kicker" color="#f2c79b" padding="12px 32px 20px">CATÁLOGO 2026</mj-text>
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/portada.jpg" alt="Súper Canastas Navideñas desde B/. 9.95" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20pedir%20una%20S%C3%BAper%20Canasta%20Navide%C3%B1a%202026" width="600px" padding="0"></mj-image>
+      </mj-column>
+    </mj-section>
+    <mj-section background-color="#0b2470" padding="24px 0 32px">
+      <mj-column>
+        <mj-text align="center" color="#dfe5f7" font-size="16px" line-height="24px" padding="0 40px 6px">Canastas listas para regalar desde</mj-text>
+        <mj-text align="center" font-size="44px" font-weight="800" line-height="48px" color="#ffd100" padding="0 32px 18px">B/. 9.95</mj-text>
+        <mj-button mj-class="btn-yellow" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20pedir%20una%20S%C3%BAper%20Canasta%20Navide%C3%B1a%202026" padding="0 0 12px">Pedir por WhatsApp</mj-button>
+        <mj-button mj-class="btn-ghost" href="https://supercarnes.com" padding="0">Comprar en supercarnes.com</mj-button>
       </mj-column>
     </mj-section>
 
-    <!-- Introducción -->
-    <mj-section background-color="#f7f0e4" padding="40px 0 10px">
-      <mj-column>
-        <mj-text mj-class="kicker" color="#1d4fd8">NAVIDAD 2026</mj-text>
-        <mj-text mj-class="serif" font-size="32px" line-height="38px" color="#0b1f4d" padding="0 40px 12px">Regale una Navidad completa a quienes más aprecia</mj-text>
-        <mj-text>Canastas listas con los clásicos de la mesa navideña panameña: sidra, rosca de huevo, dulce de frutas, jamón, pavo y más.</mj-text>
-      </mj-column>
-    </mj-section>
-    <mj-section background-color="#f7f0e4" padding="14px 32px 40px">
-      <mj-column padding="6px 8px" inner-background-color="#ffffff" inner-border-radius="10px" border-radius="10px">
-        <mj-divider border-color="#ffd100" border-width="4px" padding="0"></mj-divider>
-        <mj-text mj-class="serif" font-size="30px" line-height="32px" color="#1d4fd8" padding="16px 16px 6px">01</mj-text>
-        <mj-text mj-class="serif" font-weight="700" font-size="17px" line-height="21px" color="#0b1f4d" padding="0 16px 6px">Seis canastas listas</mj-text>
-        <mj-text font-size="13px" line-height="19px" padding="0 16px 20px">Opciones de B/. 9.95 a B/. 68.95 para cada presupuesto.</mj-text>
-      </mj-column>
-      <mj-column padding="6px 8px" inner-background-color="#ffffff" inner-border-radius="10px" border-radius="10px">
-        <mj-divider border-color="#ffd100" border-width="4px" padding="0"></mj-divider>
-        <mj-text mj-class="serif" font-size="30px" line-height="32px" color="#1d4fd8" padding="16px 16px 6px">02</mj-text>
-        <mj-text mj-class="serif" font-weight="700" font-size="17px" line-height="21px" color="#0b1f4d" padding="0 16px 6px">Canasta personalizada</mj-text>
-        <mj-text font-size="13px" line-height="19px" padding="0 16px 20px">Arme su canasta con los productos que prefiera.</mj-text>
-      </mj-column>
-      <mj-column padding="6px 8px" inner-background-color="#ffffff" inner-border-radius="10px" border-radius="10px">
-        <mj-divider border-color="#ffd100" border-width="4px" padding="0"></mj-divider>
-        <mj-text mj-class="serif" font-size="30px" line-height="32px" color="#1d4fd8" padding="16px 16px 6px">03</mj-text>
-        <mj-text mj-class="serif" font-weight="700" font-size="17px" line-height="21px" color="#0b1f4d" padding="0 16px 6px">En todas las sucursales</mj-text>
-        <mj-text font-size="13px" line-height="19px" padding="0 16px 20px">Adquiéralas en cualquier Super Carnes o pídalas por WhatsApp.</mj-text>
-      </mj-column>
+    <!-- Beneficios -->
+    <mj-section background-color="#ffd100" padding="18px 16px">
+      <mj-group>
+        <mj-column width="33.33%" vertical-align="middle">
+          <mj-text align="center" font-size="13px" font-weight="800" line-height="18px" color="#0b2470" padding="4px 8px">6 canastas desde B/. 9.95</mj-text>
+        </mj-column>
+        <mj-column width="33.33%" vertical-align="middle">
+          <mj-text align="center" font-size="13px" font-weight="800" line-height="18px" color="#0b2470" padding="4px 8px">Arme la suya a su medida</mj-text>
+        </mj-column>
+        <mj-column width="33.33%" vertical-align="middle">
+          <mj-text align="center" font-size="13px" font-weight="800" line-height="18px" color="#0b2470" padding="4px 8px">En todas las sucursales</mj-text>
+        </mj-column>
+      </mj-group>
     </mj-section>
 
-    <!-- Resumen de precios -->
-    <mj-section background-color="#ffffff" padding="40px 0 6px">
+    <!-- Canastas -->
+    <mj-section background-color="#f7f0e4" padding="36px 0 8px">
       <mj-column>
-        <mj-text mj-class="kicker" color="#1d4fd8">NUESTRAS CANASTAS</mj-text>
-        <mj-text mj-class="serif" font-size="32px" line-height="38px" color="#0b1f4d" padding="0 40px 6px">Una canasta para cada presupuesto</mj-text>
+        <mj-text align="center" mj-class="kicker" color="#1d4fd8" padding="0 32px 8px">NUESTRAS CANASTAS</mj-text>
+        <mj-text align="center" mj-class="serif" font-size="30px" line-height="36px" color="#0b1f4d" padding="0 32px">Una para cada presupuesto</mj-text>
       </mj-column>
     </mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px">
-      <mj-group>
-        <mj-column width="64%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#1d4fd8" padding="14px 0 2px">CANASTA #1</mj-text>
-          <mj-text mj-class="serif" font-size="18px" line-height="24px" color="#0b1f4d" padding="0">
-            El detalle esencial          </mj-text>
-          <mj-text font-size="12px" line-height="18px" color="#6b7590" padding="0 0 14px">4 productos</mj-text>
-        </mj-column>
-        <mj-column width="36%" vertical-align="middle">
-          <mj-button mj-class="pill" font-size="22px" align="right" inner-padding="8px 18px" padding="0" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026">B/. 9.95</mj-button>
-        </mj-column>
-      </mj-group>
+    <mj-section background-color="#f7f0e4" padding="4px 20px">
+      <mj-column width="50%" padding="0 8px 16px" inner-background-color="#ffffff" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-1.jpg" alt="Canasta #1 – El detalle esencial" href="https://supercarnes.com/albrook/canasta-navidea-1-2019000325622" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="kicker" color="#1d4fd8" padding="16px 18px 4px">CANASTA #1 · 4 PRODUCTOS</mj-text>
+        <mj-text mj-class="serif" font-weight="700" font-size="20px" line-height="24px" color="#0b1f4d" padding="0 18px 6px">El detalle esencial</mj-text>
+        <mj-text font-size="13px" line-height="19px" color="#5a6480" padding="0 18px 10px">Sidra, rosca de huevo y dulce de frutas en caja de regalo.</mj-text>
+        <mj-text font-size="28px" font-weight="800" line-height="32px" color="#0b2470" padding="0 18px 12px">B/. 9.95</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/canasta-navidea-1-2019000325622" align="left" width="100%" padding="0 18px 20px">Comprar</mj-button>
+      </mj-column>
+      <mj-column width="50%" padding="0 8px 16px" inner-background-color="#ffffff" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-2.jpg" alt="Canasta #2 – Dulce tradición" href="https://supercarnes.com/albrook/canasta-navidena-2-2019000325653" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="kicker" color="#1d4fd8" padding="16px 18px 4px">CANASTA #2 · 5 PRODUCTOS</mj-text>
+        <mj-text mj-class="serif" font-weight="700" font-size="20px" line-height="24px" color="#0b1f4d" padding="0 18px 6px">Dulce tradición</mj-text>
+        <mj-text font-size="13px" line-height="19px" color="#5a6480" padding="0 18px 10px">Sidra, rosca de huevo, dulce de frutas y nueces.</mj-text>
+        <mj-text font-size="28px" font-weight="800" line-height="32px" color="#0b2470" padding="0 18px 12px">B/. 12.95</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/canasta-navidena-2-2019000325653" align="left" width="100%" padding="0 18px 20px">Comprar</mj-button>
+      </mj-column>
     </mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px"><mj-column><mj-divider border-color="#e6e0d4" border-width="1px" padding="0"></mj-divider></mj-column></mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px">
-      <mj-group>
-        <mj-column width="64%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#1d4fd8" padding="14px 0 2px">CANASTA #2</mj-text>
-          <mj-text mj-class="serif" font-size="18px" line-height="24px" color="#0b1f4d" padding="0">
-            Dulce tradición          </mj-text>
-          <mj-text font-size="12px" line-height="18px" color="#6b7590" padding="0 0 14px">5 productos</mj-text>
-        </mj-column>
-        <mj-column width="36%" vertical-align="middle">
-          <mj-button mj-class="pill" font-size="22px" align="right" inner-padding="8px 18px" padding="0" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026">B/. 12.95</mj-button>
-        </mj-column>
-      </mj-group>
+    <mj-section background-color="#f7f0e4" padding="4px 20px">
+      <mj-column width="50%" padding="0 8px 16px" inner-background-color="#ffffff" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-3.jpg" alt="Canasta #3 – Mesa completa" href="https://supercarnes.com/albrook/canasta-navidea-3-2019000325660" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="kicker" color="#1d4fd8" padding="16px 18px 4px">CANASTA #3 · 8 PRODUCTOS</mj-text>
+        <mj-text mj-class="serif" font-weight="700" font-size="20px" line-height="24px" color="#0b1f4d" padding="0 18px 6px">Mesa completa</mj-text>
+        <mj-text font-size="13px" line-height="19px" color="#5a6480" padding="0 18px 10px">Sidra, arroz, aceite, guandú, rosca, nueces y dulce de frutas.</mj-text>
+        <mj-text font-size="28px" font-weight="800" line-height="32px" color="#0b2470" padding="0 18px 12px">B/. 19.95</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/canasta-navidea-3-2019000325660" align="left" width="100%" padding="0 18px 20px">Comprar</mj-button>
+      </mj-column>
+      <mj-column width="50%" padding="0 8px 16px" inner-background-color="#ffffff" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-4.jpg" alt="Canasta #4 – La canasta familiar" href="https://supercarnes.com/albrook/canasta-navidea-4-2019000325677" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="kicker" color="#1d4fd8" padding="16px 18px 4px">CANASTA #4 · 10 PRODUCTOS</mj-text>
+        <mj-text mj-class="serif" font-weight="700" font-size="20px" line-height="24px" color="#0b1f4d" padding="0 18px 6px">La canasta familiar</mj-text>
+        <mj-text font-size="13px" line-height="19px" color="#5a6480" padding="0 18px 10px">Sidra, arroz, aceite, guandú, piña, rosca de almendra y más.</mj-text>
+        <mj-text font-size="28px" font-weight="800" line-height="32px" color="#0b2470" padding="0 18px 12px">B/. 29.95</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/canasta-navidea-4-2019000325677" align="left" width="100%" padding="0 18px 20px">Comprar</mj-button>
+      </mj-column>
     </mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px"><mj-column><mj-divider border-color="#e6e0d4" border-width="1px" padding="0"></mj-divider></mj-column></mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px">
-      <mj-group>
-        <mj-column width="64%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#1d4fd8" padding="14px 0 2px">CANASTA #3</mj-text>
-          <mj-text mj-class="serif" font-size="18px" line-height="24px" color="#0b1f4d" padding="0">
-            Mesa completa          </mj-text>
-          <mj-text font-size="12px" line-height="18px" color="#6b7590" padding="0 0 14px">8 productos</mj-text>
-        </mj-column>
-        <mj-column width="36%" vertical-align="middle">
-          <mj-button mj-class="pill" font-size="22px" align="right" inner-padding="8px 18px" padding="0" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026">B/. 19.95</mj-button>
-        </mj-column>
-      </mj-group>
+    <mj-section background-color="#f7f0e4" padding="4px 20px">
+      <mj-column width="50%" padding="0 8px 16px" inner-background-color="#ffffff" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-6.jpg" alt="Canasta #6 – Con jamón para la cena" href="https://supercarnes.com/albrook/canasta-navidea-6-2019000050043" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="kicker" color="#1d4fd8" padding="16px 18px 4px">CANASTA #6 · 6 PRODUCTOS</mj-text>
+        <mj-text mj-class="serif" font-weight="700" font-size="20px" line-height="24px" color="#0b1f4d" padding="0 18px 6px">Con jamón para la cena</mj-text>
+        <mj-text font-size="13px" line-height="19px" color="#5a6480" padding="0 18px 10px">Jamón Picnic La Siciliana 8 lb, sidra, guandú, piña y nueces.</mj-text>
+        <mj-text font-size="28px" font-weight="800" line-height="32px" color="#0b2470" padding="0 18px 12px">B/. 36.95</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/canasta-navidea-6-2019000050043" align="left" width="100%" padding="0 18px 20px">Comprar</mj-button>
+      </mj-column>
+      <mj-column width="50%" padding="0 8px 16px" inner-background-color="#ffffff" inner-border-radius="14px" border-radius="14px" vertical-align="top">
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-5.jpg" alt="Canasta #5 – La cena navideña lista" href="https://supercarnes.com/albrook/canasta-navidea-5-2019000325684" border-radius="14px 14px 0 0" fluid-on-mobile="true" padding="0"></mj-image>
+        <mj-text mj-class="kicker" color="#1d4fd8" padding="16px 18px 4px">CANASTA #5 · 4 PRODUCTOS</mj-text>
+        <mj-text mj-class="serif" font-weight="700" font-size="20px" line-height="24px" color="#0b1f4d" padding="0 18px 6px">La cena navideña lista</mj-text>
+        <mj-text font-size="13px" line-height="19px" color="#5a6480" padding="0 18px 10px">Pavo Butterball 10–14 lb, jamón picnic, sidra y piña.</mj-text>
+        <mj-text font-size="28px" font-weight="800" line-height="32px" color="#0b2470" padding="0 18px 12px">B/. 68.95</mj-text>
+        <mj-button mj-class="btn-navy" href="https://supercarnes.com/albrook/canasta-navidea-5-2019000325684" align="left" width="100%" padding="0 18px 20px">Comprar</mj-button>
+      </mj-column>
     </mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px"><mj-column><mj-divider border-color="#e6e0d4" border-width="1px" padding="0"></mj-divider></mj-column></mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px">
-      <mj-group>
-        <mj-column width="64%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#1d4fd8" padding="14px 0 2px">CANASTA #4</mj-text>
-          <mj-text mj-class="serif" font-size="18px" line-height="24px" color="#0b1f4d" padding="0">
-            La canasta familiar          </mj-text>
-          <mj-text font-size="12px" line-height="18px" color="#6b7590" padding="0 0 14px">10 productos</mj-text>
-        </mj-column>
-        <mj-column width="36%" vertical-align="middle">
-          <mj-button mj-class="pill" font-size="22px" align="right" inner-padding="8px 18px" padding="0" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026">B/. 29.95</mj-button>
-        </mj-column>
-      </mj-group>
-    </mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px"><mj-column><mj-divider border-color="#e6e0d4" border-width="1px" padding="0"></mj-divider></mj-column></mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px">
-      <mj-group>
-        <mj-column width="64%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#1d4fd8" padding="14px 0 2px">CANASTA #6</mj-text>
-          <mj-text mj-class="serif" font-size="18px" line-height="24px" color="#0b1f4d" padding="0">
-            Con jamón para la cena          </mj-text>
-          <mj-text font-size="12px" line-height="18px" color="#6b7590" padding="0 0 14px">6 productos</mj-text>
-        </mj-column>
-        <mj-column width="36%" vertical-align="middle">
-          <mj-button mj-class="pill" font-size="22px" align="right" inner-padding="8px 18px" padding="0" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026">B/. 36.95</mj-button>
-        </mj-column>
-      </mj-group>
-    </mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px"><mj-column><mj-divider border-color="#e6e0d4" border-width="1px" padding="0"></mj-divider></mj-column></mj-section>
-    <mj-section background-color="#ffffff" padding="0 40px">
-      <mj-group>
-        <mj-column width="64%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#1d4fd8" padding="14px 0 2px">CANASTA #5</mj-text>
-          <mj-text mj-class="serif" font-size="18px" line-height="24px" color="#0b1f4d" padding="0">
-            La cena navideña lista          </mj-text>
-          <mj-text font-size="12px" line-height="18px" color="#6b7590" padding="0 0 14px">4 productos</mj-text>
-        </mj-column>
-        <mj-column width="36%" vertical-align="middle">
-          <mj-button mj-class="pill" font-size="22px" align="right" inner-padding="8px 18px" padding="0" background-color="#0b2470" color="#ffd100" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026">B/. 68.95</mj-button>
-        </mj-column>
-      </mj-group>
-    </mj-section>
-    <mj-section background-color="#ffffff" padding="0 0 16px"><mj-column><mj-spacer height="8px"></mj-spacer></mj-column></mj-section>
-
-    <!-- Detalle de canastas -->
-    <mj-wrapper background-color="#ffffff" padding="10px 30px">
-      <mj-section background-color="#0b2470" border-radius="14px" padding="12px">
-        <mj-column width="45%" vertical-align="middle">
-          <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-1.jpg" alt="Canasta #1 – El detalle esencial" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" border-radius="10px" fluid-on-mobile="true" padding="0"></mj-image>
-        </mj-column>
-        <mj-column width="55%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="16px 14px 8px 20px">CANASTA #1 · 4 PRODUCTOS</mj-text>
-          <mj-text mj-class="serif" font-weight="700" font-size="24px" line-height="28px" color="#ffffff" padding="0 14px 8px 20px">El detalle esencial</mj-text>
-          <mj-text font-size="13px" line-height="20px" color="#e6ebfa" padding="0 14px 10px 4px">
-            <ul>
-              <li>Sidra Super Carnes con alcohol</li>
-              <li>Dulce de frutas 10 oz</li>
-              <li>Rosca de huevo Super Carnes 454 g</li>
-              <li>Caja transparente 10 L</li>
-            </ul>
-          </mj-text>
-          <mj-button mj-class="pill" font-size="28px" align="left" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 14px 16px 20px">B/. 9.95</mj-button>
-        </mj-column>
-      </mj-section>
-    </mj-wrapper>
-    <mj-wrapper background-color="#ffffff" padding="10px 30px">
-      <mj-section background-color="#0b2470" border-radius="14px" padding="12px">
-        <mj-column width="45%" vertical-align="middle">
-          <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-2.jpg" alt="Canasta #2 – Dulce tradición" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" border-radius="10px" fluid-on-mobile="true" padding="0"></mj-image>
-        </mj-column>
-        <mj-column width="55%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="16px 14px 8px 20px">CANASTA #2 · 5 PRODUCTOS</mj-text>
-          <mj-text mj-class="serif" font-weight="700" font-size="24px" line-height="28px" color="#ffffff" padding="0 14px 8px 20px">Dulce tradición</mj-text>
-          <mj-text font-size="13px" line-height="20px" color="#e6ebfa" padding="0 14px 10px 4px">
-            <ul>
-              <li>Sidra Super Carnes con alcohol</li>
-              <li>Dulce de frutas 10 oz</li>
-              <li>Nueces Walnuts 250 g</li>
-              <li>Rosca de huevo 28 oz</li>
-              <li>Caja transparente 10 L</li>
-            </ul>
-          </mj-text>
-          <mj-button mj-class="pill" font-size="28px" align="left" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 14px 16px 20px">B/. 12.95</mj-button>
-        </mj-column>
-      </mj-section>
-    </mj-wrapper>
-    <mj-wrapper background-color="#ffffff" padding="10px 30px">
-      <mj-section background-color="#0b2470" border-radius="14px" padding="12px">
-        <mj-column width="45%" vertical-align="middle">
-          <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-3.jpg" alt="Canasta #3 – Mesa completa" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" border-radius="10px" fluid-on-mobile="true" padding="0"></mj-image>
-        </mj-column>
-        <mj-column width="55%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="16px 14px 8px 20px">CANASTA #3 · 8 PRODUCTOS</mj-text>
-          <mj-text mj-class="serif" font-weight="700" font-size="24px" line-height="28px" color="#ffffff" padding="0 14px 8px 20px">Mesa completa</mj-text>
-          <mj-text font-size="13px" line-height="20px" color="#e6ebfa" padding="0 14px 10px 4px">
-            <ul>
-              <li>Sidra Super Carnes con alcohol</li>
-              <li>Arroz Super Carnes 4 lb</li>
-              <li>Aceite Super Carnes 900 ml</li>
-              <li>Dulce de frutas 10 oz</li>
-              <li>Guandú Super Carnes 425 g</li>
-              <li>Rosca de huevo Marcela 28 oz</li>
-              <li>Nueces Walnuts 250 g</li>
-              <li>Caja transparente 17.3 L</li>
-            </ul>
-          </mj-text>
-          <mj-button mj-class="pill" font-size="28px" align="left" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 14px 16px 20px">B/. 19.95</mj-button>
-        </mj-column>
-      </mj-section>
-    </mj-wrapper>
-    <mj-wrapper background-color="#ffffff" padding="10px 30px">
-      <mj-section background-color="#0b2470" border-radius="14px" padding="12px">
-        <mj-column width="45%" vertical-align="middle">
-          <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-4.jpg" alt="Canasta #4 – La canasta familiar" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" border-radius="10px" fluid-on-mobile="true" padding="0"></mj-image>
-        </mj-column>
-        <mj-column width="55%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="16px 14px 8px 20px">CANASTA #4 · 10 PRODUCTOS</mj-text>
-          <mj-text mj-class="serif" font-weight="700" font-size="24px" line-height="28px" color="#ffffff" padding="0 14px 8px 20px">La canasta familiar</mj-text>
-          <mj-text font-size="13px" line-height="20px" color="#e6ebfa" padding="0 14px 10px 4px">
-            <ul>
-              <li>Sidra Super Carnes con alcohol</li>
-              <li>Arroz Super Carnes 4 lb</li>
-              <li>Aceite Super Carnes 900 ml</li>
-              <li>Mayonesa 24/7 450 ml</li>
-              <li>Guandú Super Carnes 425 g</li>
-              <li>Dulce de frutas Marcela 28 oz</li>
-              <li>Nueces Walnuts 250 g</li>
-              <li>Piña en lata Super Carnes 425 g</li>
-              <li>Rosca de almendra 1132 g</li>
-              <li>Caja transparente 17.3 L</li>
-            </ul>
-          </mj-text>
-          <mj-button mj-class="pill" font-size="28px" align="left" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 14px 16px 20px">B/. 29.95</mj-button>
-        </mj-column>
-      </mj-section>
-    </mj-wrapper>
-    <mj-wrapper background-color="#ffffff" padding="10px 30px">
-      <mj-section background-color="#0b2470" border-radius="14px" padding="12px">
-        <mj-column width="45%" vertical-align="middle">
-          <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-6.jpg" alt="Canasta #6 – Con jamón para la cena" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" border-radius="10px" fluid-on-mobile="true" padding="0"></mj-image>
-        </mj-column>
-        <mj-column width="55%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="16px 14px 8px 20px">CANASTA #6 · 6 PRODUCTOS</mj-text>
-          <mj-text mj-class="serif" font-weight="700" font-size="24px" line-height="28px" color="#ffffff" padding="0 14px 8px 20px">Con jamón para la cena</mj-text>
-          <mj-text font-size="13px" line-height="20px" color="#e6ebfa" padding="0 14px 10px 4px">
-            <ul>
-              <li>Sidra Super Carnes con alcohol</li>
-              <li>Guandú Super Carnes 425 g</li>
-              <li>Nueces Walnuts 250 g</li>
-              <li>Piña en lata Super Carnes 425 g</li>
-              <li>Dulce de frutas Marcela 14 oz</li>
-              <li>Jamón Picnic La Siciliana 8 lb</li>
-            </ul>
-          </mj-text>
-          <mj-button mj-class="pill" font-size="28px" align="left" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 14px 16px 20px">B/. 36.95</mj-button>
-        </mj-column>
-      </mj-section>
-    </mj-wrapper>
-    <mj-wrapper background-color="#ffffff" padding="10px 30px">
-      <mj-section background-color="#0b2470" border-radius="14px" padding="12px">
-        <mj-column width="45%" vertical-align="middle">
-          <mj-image src="https://marketing.virzi.app/email/navidad-2026/canasta-5.jpg" alt="Canasta #5 – La cena navideña lista" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" border-radius="10px" fluid-on-mobile="true" padding="0"></mj-image>
-        </mj-column>
-        <mj-column width="55%" vertical-align="middle">
-          <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="16px 14px 8px 20px">CANASTA #5 · 4 PRODUCTOS</mj-text>
-          <mj-text mj-class="serif" font-weight="700" font-size="24px" line-height="28px" color="#ffffff" padding="0 14px 8px 20px">La cena navideña lista</mj-text>
-          <mj-text font-size="13px" line-height="20px" color="#e6ebfa" padding="0 14px 10px 4px">
-            <ul>
-              <li>Sidra Super Carnes con alcohol</li>
-              <li>Piña en lata Super Carnes 425 g</li>
-              <li>Jamón Picnic La Siciliana</li>
-              <li>Pavo Butterball 10–14 lb</li>
-            </ul>
-          </mj-text>
-          <mj-button mj-class="pill" font-size="28px" align="left" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 14px 16px 20px">B/. 68.95</mj-button>
-        </mj-column>
-      </mj-section>
-    </mj-wrapper>
-    <mj-section background-color="#ffffff" padding="8px 0 30px">
+    <mj-section background-color="#f7f0e4" padding="6px 0 32px">
       <mj-column>
         <mj-text align="center" font-size="12px" line-height="18px" color="#6b7590">Precios no incluyen ITBMS · Disponibles en todos los Super Carnes</mj-text>
       </mj-column>
@@ -292,67 +118,48 @@
 
     <!-- Canasta personalizada -->
     <mj-section background-color="#0b2470" padding="0">
-      <mj-column width="58%" vertical-align="middle" padding="34px 0">
-        <mj-text mj-class="kicker" color="#ffd100" padding="0 24px 8px 40px">CANASTA PERSONALIZADA</mj-text>
-        <mj-text mj-class="serif" font-size="30px" line-height="36px" color="#ffffff" padding="0 24px 12px 40px">Arme la canasta a su medida</mj-text>
-        <mj-text font-size="14px" line-height="22px" color="#dfe5f7" padding="0 24px 6px 40px">Escoja los productos de nuestras tiendas y cree una canasta totalmente personalizada para su equipo, sus clientes o su familia.</mj-text>
-        <mj-text font-size="14px" line-height="22px" color="#ffffff" padding="0 24px 10px 22px">
-          <ul>
-            <li>Regalos corporativos</li>
-            <li>Detalles para clientes</li>
-            <li>Canastas familiares</li>
-          </ul>
-        </mj-text>
-        <mj-button mj-class="cta" align="left" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20las%20S%C3%BAper%20Canastas%20Navide%C3%B1as%202026" padding="0 24px 0 40px">Cotizar por WhatsApp</mj-button>
+      <mj-column width="56%" vertical-align="middle" padding="32px 0">
+        <mj-text mj-class="kicker" color="#ffd100" padding="0 20px 8px 32px">PARA EMPRESAS Y REGALOS</mj-text>
+        <mj-text mj-class="serif" font-size="28px" line-height="33px" color="#ffffff" padding="0 20px 10px 32px">Arme la canasta a su medida</mj-text>
+        <mj-text font-size="14px" line-height="21px" color="#dfe5f7" padding="0 20px 18px 32px">Elija los productos y nosotros la preparamos para su equipo, sus clientes o su familia.</mj-text>
+        <mj-button mj-class="btn-yellow" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20cotizar%20una%20canasta%20navide%C3%B1a%20personalizada" align="left" padding="0 20px 0 32px">Cotizar por WhatsApp</mj-button>
       </mj-column>
-      <mj-column width="42%" vertical-align="middle">
+      <mj-column width="44%" vertical-align="middle">
         <mj-image src="https://marketing.virzi.app/email/navidad-2026/personalizada.jpg" alt="Canasta personalizada" fluid-on-mobile="true" padding="0"></mj-image>
       </mj-column>
     </mj-section>
 
     <!-- Cómo pedir -->
-    <mj-section background-color="#ffd100" padding="40px 0 6px">
+    <mj-section background-color="#ffd100" padding="34px 0 8px">
       <mj-column>
-        <mj-text mj-class="kicker" color="#0b2470">CÓMO PEDIR</mj-text>
-        <mj-text mj-class="serif" font-size="32px" line-height="38px" color="#0b2470">Haga su pedido hoy</mj-text>
+        <mj-text align="center" mj-class="kicker" color="#0b2470" padding="0 32px 8px">CÓMO PEDIR</mj-text>
+        <mj-text align="center" mj-class="serif" font-size="30px" line-height="36px" color="#0b2470" padding="0 32px 6px">Haga su pedido hoy</mj-text>
+        <mj-text align="center" font-size="14px" line-height="21px" color="#0b2470" padding="0 40px 18px">Escríbanos, compre en línea o visítenos en cualquier sucursal Super Carnes.</mj-text>
       </mj-column>
     </mj-section>
-    <mj-section background-color="#ffd100" padding="14px 32px 6px">
-      <mj-column padding="6px 8px" inner-background-color="#0b2470" inner-border-radius="10px" border-radius="10px">
-        <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="18px 16px 6px">WHATSAPP</mj-text>
-        <mj-text font-size="15px" font-weight="800" line-height="20px" color="#ffffff" padding="0 16px 6px">6898-2167</mj-text>
-        <mj-text font-size="12px" line-height="18px" color="#cfd8f3" padding="0 16px 20px">Escríbanos para pedidos y cotizaciones.</mj-text>
-      </mj-column>
-      <mj-column padding="6px 8px" inner-background-color="#0b2470" inner-border-radius="10px" border-radius="10px">
-        <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="18px 16px 6px">EN LÍNEA</mj-text>
-        <mj-text font-size="15px" font-weight="800" line-height="20px" color="#ffffff" padding="0 16px 6px">supercarnes.com</mj-text>
-        <mj-text font-size="12px" line-height="18px" color="#cfd8f3" padding="0 16px 20px">Conozca todos nuestros productos.</mj-text>
-      </mj-column>
-      <mj-column padding="6px 8px" inner-background-color="#0b2470" inner-border-radius="10px" border-radius="10px">
-        <mj-text font-size="11px" font-weight="800" letter-spacing="1.5px" line-height="16px" color="#ffd100" padding="18px 16px 6px">SUCURSALES</mj-text>
-        <mj-text font-size="15px" font-weight="800" line-height="20px" color="#ffffff" padding="0 16px 6px">Todas las tiendas</mj-text>
-        <mj-text font-size="12px" line-height="18px" color="#cfd8f3" padding="0 16px 20px">Adquiéralas en cualquier Super Carnes.</mj-text>
-      </mj-column>
+    <mj-section background-color="#ffd100" padding="0 24px 10px">
+      <mj-group>
+        <mj-column width="50%">
+          <mj-button mj-class="btn-navy" href="https://wa.me/50768982167?text=Hola%2C%20quiero%20pedir%20una%20S%C3%BAper%20Canasta%20Navide%C3%B1a%202026" width="100%" padding="0 6px">WhatsApp 6898-2167</mj-button>
+        </mj-column>
+        <mj-column width="50%">
+          <mj-button mj-class="btn-navy" href="https://supercarnes.com" width="100%" padding="0 6px">supercarnes.com</mj-button>
+        </mj-column>
+      </mj-group>
     </mj-section>
-    <mj-section background-color="#ffd100" padding="10px 40px 16px">
-      <mj-column inner-background-color="#ffffff" inner-border-radius="10px" border-radius="10px" padding="0">
-        <mj-text font-size="13px" line-height="20px" color="#0b1f4d" padding="14px 18px"><strong>Pedidos corporativos:</strong> Barbara Flores · delivery@supercarnes.com</mj-text>
-      </mj-column>
-    </mj-section>
-    <mj-section background-color="#ffd100" padding="0 0 34px">
+    <mj-section background-color="#ffd100" padding="8px 0 30px">
       <mj-column>
-        <mj-text font-size="11px" line-height="17px" color="#3b3a2a">Precios no incluyen ITBMS. Los productos pueden variar según disponibilidad de marcas y sabores; de ser necesario, serán reemplazados por alternativas de características similares. Los precios y el contenido de las canastas pueden variar.</mj-text>
+        <mj-text align="center" font-size="13px" line-height="20px" color="#0b2470" padding="8px 32px 12px"><strong>Pedidos corporativos:</strong> Barbara Flores · delivery@supercarnes.com</mj-text>
+        <mj-text align="center" font-size="11px" line-height="16px" color="#4a4630" padding="0 40px">Precios no incluyen ITBMS. Los productos pueden variar según disponibilidad de marcas y sabores y, de ser necesario, se reemplazan por alternativas similares. Precios y contenido sujetos a cambio.</mj-text>
       </mj-column>
     </mj-section>
 
     <!-- Cierre -->
-    <mj-section background-color="#0b2470" padding="42px 0 40px">
+    <mj-section background-color="#0b2470" padding="36px 0 34px">
       <mj-column>
-        <mj-image src="https://marketing.virzi.app/email/navidad-2026/logo.png" alt="Super Carnes" width="110px" padding="0 0 14px"></mj-image>
-        <mj-text mj-class="serif" align="center" font-style="italic" font-size="28px" line-height="32px" color="#f2c79b">Gracias y</mj-text>
-        <mj-text mj-class="serif" align="center" font-weight="700" font-size="38px" line-height="44px" color="#ffffff">¡Felices Fiestas!</mj-text>
-        <mj-text align="center" font-size="13px" letter-spacing="4px" color="#f2c79b" padding="12px 40px 14px">——— ✦ ———</mj-text>
-        <mj-text align="center" font-size="14px" line-height="20px" color="#dfe5f7">WhatsApp 6898-2167 · supercarnes.com</mj-text>
+        <mj-image src="https://marketing.virzi.app/email/navidad-2026/logo.png" alt="Super Carnes" width="96px" padding="0 0 12px"></mj-image>
+        <mj-text mj-class="serif" align="center" font-style="italic" font-size="26px" line-height="30px" color="#f2c79b">Gracias y</mj-text>
+        <mj-text mj-class="serif" align="center" font-weight="700" font-size="36px" line-height="42px" color="#ffffff">¡Felices Fiestas!</mj-text>
       </mj-column>
     </mj-section>
 

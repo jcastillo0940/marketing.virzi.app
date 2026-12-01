@@ -72,6 +72,18 @@ const props = defineProps<{
     exportUrl: string;
 }>();
 
+const numericKeys = ['eligible', 'accepted', 'delivered_confirmed', 'unique_opens', 'unique_clicks', 'unsubscribes', 'tracked'] as const;
+const runRows = computed(() =>
+    props.runs.data.map((run) => {
+        const row = { ...run };
+        numericKeys.forEach((key) => (row[key] = Number(run[key]) || 0));
+        return { ...row, sent: row.delivered_confirmed > 0 ? row.delivered_confirmed : row.accepted };
+    }),
+);
+function people(count: number, verb: string): string {
+    return `${nf.format(count)} ${count === 1 ? 'persona' : 'personas'} ${verb}`;
+}
+
 const draft = ref({ ...props.filters });
 const showFilters = ref(false);
 const page = usePage();
@@ -170,11 +182,10 @@ function shortDate(value: string): string {
     );
 }
 function dateTime(value: string): string {
-    return new Intl.DateTimeFormat('es-PA', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-        timeZone: 'America/Panama',
-    }).format(new Date(`${value.replace(' ', 'T')}Z`));
+    const date = new Date(`${value.replace(' ', 'T')}Z`);
+    const day = new Intl.DateTimeFormat('es-PA', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Panama' }).format(date);
+    const time = new Intl.DateTimeFormat('es-PA', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Panama' }).format(date);
+    return `${day} · ${time}`;
 }
 function hourLabel(hour: number): string {
     const suffix = hour < 12 ? 'a. m.' : 'p. m.';
@@ -217,14 +228,14 @@ const kpis = computed(() => [
         key: 'open',
         title: 'Tasa de apertura',
         value: percent(s.value.open_rate),
-        detail: `${nf.format(s.value.unique_opens)} personas abrieron`,
+        detail: people(s.value.unique_opens, 'abrieron'),
         bar: s.value.open_rate,
     },
     {
         key: 'ctr',
         title: 'Tasa de clics (CTR)',
         value: percent(s.value.ctr),
-        detail: `${nf.format(s.value.unique_clicks)} personas hicieron clic`,
+        detail: people(s.value.unique_clicks, 'hicieron clic'),
         bar: s.value.ctr,
     },
     {
@@ -263,10 +274,10 @@ const chart = { w: 720, h: 220, padL: 36, padR: 16, padT: 14, padB: 26 };
 const daily = computed(() => props.insights.daily);
 const dailyMax = computed(() => niceMax(Math.max(1, ...daily.value.map((d) => Math.max(d.opens, d.clicks)))));
 function niceMax(value: number): number {
-    if (value <= 5) return 5;
-    const magnitude = 10 ** Math.floor(Math.log10(value));
-    const step = [1, 2, 2.5, 5, 10].map((m) => m * magnitude).find((m) => m * 4 >= value) ?? magnitude * 10;
-    return step * 4;
+    const raw = Math.max(1, value) / 4;
+    const magnitude = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * magnitude).find((m) => m >= raw && Number.isInteger(m)) ?? Math.ceil(raw);
+    return Math.max(1, step) * 4;
 }
 const plotW = chart.w - chart.padL - chart.padR;
 const plotH = chart.h - chart.padT - chart.padB;
@@ -709,7 +720,7 @@ function printReport() {
                     <p class="mt-0.5 text-xs text-muted-foreground">{{ nf.format(runs.total) }} {{ runs.total === 1 ? 'envío' : 'envíos' }} en el período</p>
                 </div>
             </div>
-            <div v-if="runs.data.length" class="overflow-x-auto">
+            <div v-if="runRows.length" class="overflow-x-auto">
                 <table class="w-full min-w-[960px] text-left text-sm">
                     <thead class="border-y bg-muted/50 text-xs text-muted-foreground">
                         <tr>
@@ -723,7 +734,7 @@ function printReport() {
                         </tr>
                     </thead>
                     <tbody class="divide-y">
-                        <tr v-for="run in runs.data" :key="run.run_id" class="align-middle hover:bg-muted/30">
+                        <tr v-for="run in runRows" :key="run.run_id" class="align-middle hover:bg-muted/30">
                             <td class="max-w-80 px-5 py-3">
                                 <p class="font-medium">{{ run.campaign_name }}</p>
                                 <p class="truncate text-xs text-muted-foreground" :title="run.subject">{{ run.subject }}</p>
@@ -732,22 +743,22 @@ function printReport() {
                             <td class="px-3 py-3 whitespace-nowrap text-muted-foreground">{{ dateTime(run.created_at) }}</td>
                             <td class="px-3 py-3"><span class="rounded-full px-2 py-0.5 text-xs font-medium" :class="status(run.status).tone">{{ status(run.status).label }}</span></td>
                             <td class="px-3 py-3 text-right tabular-nums">
-                                {{ nf.format(run.delivered_confirmed || run.accepted) }}
+                                {{ nf.format(run.sent) }}
                                 <span class="block text-xs text-muted-foreground">de {{ nf.format(run.eligible) }}</span>
                             </td>
                             <td class="px-3 py-3">
                                 <div class="flex items-center gap-2">
-                                    <span class="h-1.5 w-16 rounded-full bg-muted"><span class="block h-full rounded-full bg-[var(--viz-1)]" :style="{ width: `${Math.min(100, rate(run.unique_opens, run.delivered_confirmed || run.accepted) ?? 0)}%` }" /></span>
-                                    <span class="tabular-nums">{{ percent(rate(run.unique_opens, run.delivered_confirmed || run.accepted)) }}</span>
+                                    <span class="h-1.5 w-16 rounded-full bg-muted"><span class="block h-full rounded-full bg-[var(--viz-1)]" :style="{ width: `${Math.min(100, rate(run.unique_opens, run.sent) ?? 0)}%` }" /></span>
+                                    <span class="tabular-nums">{{ percent(rate(run.unique_opens, run.sent)) }}</span>
                                 </div>
-                                <span class="text-xs text-muted-foreground">{{ nf.format(run.unique_opens) }} personas</span>
+                                <span class="text-xs text-muted-foreground">{{ people(run.unique_opens, '') }}</span>
                             </td>
                             <td class="px-3 py-3">
                                 <div class="flex items-center gap-2">
-                                    <span class="h-1.5 w-16 rounded-full bg-muted"><span class="block h-full rounded-full bg-[var(--viz-2)]" :style="{ width: `${Math.min(100, rate(run.unique_clicks, run.delivered_confirmed || run.accepted) ?? 0)}%` }" /></span>
-                                    <span class="tabular-nums">{{ percent(rate(run.unique_clicks, run.delivered_confirmed || run.accepted)) }}</span>
+                                    <span class="h-1.5 w-16 rounded-full bg-muted"><span class="block h-full rounded-full bg-[var(--viz-2)]" :style="{ width: `${Math.min(100, rate(run.unique_clicks, run.sent) ?? 0)}%` }" /></span>
+                                    <span class="tabular-nums">{{ percent(rate(run.unique_clicks, run.sent)) }}</span>
                                 </div>
-                                <span class="text-xs text-muted-foreground">{{ nf.format(run.unique_clicks) }} personas</span>
+                                <span class="text-xs text-muted-foreground">{{ people(run.unique_clicks, '') }}</span>
                             </td>
                             <td class="px-5 py-3 text-right tabular-nums">{{ nf.format(run.unsubscribes) }}</td>
                         </tr>
