@@ -173,6 +173,9 @@ class DeliverLocalNewsletter implements ShouldQueue
                     preferencesUrl: route('preferences.show', $preferences->forContact((int) $claimed->contact_id)),
                     compiledHtml: $deliveryContent['compiled_html'] ?? null,
                     plainText: $deliveryContent['plain_text'] ?? null,
+                    clickTrackingUrl: ($content['track_clicks'] ?? false) && filled($deliveryContent['compiled_html'] ?? null)
+                        ? route('tracking.click', Crypt::decryptString($claimed->tracking_token_encrypted))
+                        : null,
                 ),
             );
             $status = 'accepted';

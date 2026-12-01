@@ -23,6 +23,7 @@ class CampaignReportController extends Controller
             'options' => $report->options($filters, $this->user($request)),
             'summary' => $report->summary($filters, $this->user($request)),
             'runs' => $report->campaignRows($filters, $this->user($request))->withQueryString(),
+            'insights' => $report->insights($filters, $this->user($request)),
             'businessTimezone' => (string) config('app.business_timezone', 'America/Panama'),
             'exportUrl' => route('reports.export', array_filter($filters, fn ($value): bool => $value !== null)),
         ]);
@@ -58,8 +59,8 @@ class CampaignReportController extends Controller
                     $eligible, $accepted, $delivered, $opens, $clicks, $row->unsubscribes,
                     $this->percentage($row->tracked, $eligible),
                     $this->percentage($delivered, $accepted),
-                    $this->percentage($opens, $delivered),
-                    $this->percentage($clicks, $delivered),
+                    $this->percentage($opens, $delivered > 0 ? $delivered : $accepted),
+                    $this->percentage($clicks, $delivered > 0 ? $delivered : $accepted),
                     $this->percentage($clicks, $opens),
                     'N/D', 'N/D', 'N/D', 'N/D',
                 ];

@@ -76,6 +76,8 @@ class CampaignReport
         $delivered = (int) $row->delivered_confirmed;
         $opens = (int) $row->unique_opens;
         $clicks = (int) $row->unique_clicks;
+        // Plain SMTP gives no delivery receipts; fall back to messages the server accepted.
+        $base = $delivered > 0 ? $delivered : $accepted;
 
         return [
             'campaigns' => (int) $row->campaigns,
@@ -87,9 +89,11 @@ class CampaignReport
             'unsubscribes' => (int) $row->unsubscribes,
             'tracking_coverage' => $this->percentage((int) $row->tracked, $eligible),
             'delivery_rate' => $this->percentage($delivered, $accepted),
-            'open_rate' => $this->percentage($opens, $delivered),
-            'ctr' => $this->percentage($clicks, $delivered),
+            'rate_base' => $delivered > 0 ? 'delivered' : 'accepted',
+            'open_rate' => $this->percentage($opens, $base),
+            'ctr' => $this->percentage($clicks, $base),
             'ctor' => $this->percentage($clicks, $opens),
+            'unsubscribe_rate' => $this->percentage((int) $row->unsubscribes, $base),
             'permanent_bounces' => null,
             'temporary_bounces' => null,
             'complaints' => null,
@@ -179,6 +183,106 @@ class CampaignReport
                 ['id' => 'unspecified', 'label' => 'Sin especificar'],
             ],
         ];
+    }
+
+    /** @param ReportFilters $filters
+     * @return array{
+     *     daily: list<array{date: string, opens: int, clicks: int}>,
+     *     hours: list<array{hour: int, opens: int, clicks: int}>,
+     *     weekdays: list<array{day: int, opens: int, clicks: int}>,
+     *     links: list<array{url: string, label: string, clicks: int}>,
+     *     branches: list<array{name: string, recipients: int, opens: int, clicks: int}>
+     * }
+     */
+    public function insights(array $filters, User $user): array
+    {
+        $timezone = (string) config('app.business_timezone', 'America/Panama');
+        $deliveries = $this->filteredDeliveries($filters, $user);
+
+        [$fromUtc, $toUtc] = $this->utcBounds($filters);
+        $from = $fromUtc->copy()->setTimezone($timezone)->startOfDay();
+        $to = $toUtc->copy()->setTimezone($timezone)->startOfDay();
+        $daily = [];
+        for ($day = $from->copy(); $day->lte($to); $day->addDay()) {
+            $daily[$day->toDateString()] = ['date' => $day->toDateString(), 'opens' => 0, 'clicks' => 0];
+        }
+        $hours = array_map(fn (int $hour): array => ['hour' => $hour, 'opens' => 0, 'clicks' => 0], range(0, 23));
+        $weekdays = array_map(fn (int $day): array => ['day' => $day, 'opens' => 0, 'clicks' => 0], range(1, 7));
+
+        DB::table('newsletter_tracking_events as events')
+            ->whereIn('events.delivery_id', (clone $deliveries)->select('deliveries.id'))
+            ->orderBy('events.id')
+            ->select(['events.id', 'events.type', 'events.first_seen_at'])
+            ->lazyById(2000, 'events.id', 'id')
+            ->each(function (object $event) use (&$daily, &$hours, &$weekdays, $timezone): void {
+                $key = $event->type === 'click' ? 'clicks' : 'opens';
+                $local = Carbon::parse((string) $event->first_seen_at, 'UTC')->setTimezone($timezone);
+                $date = $local->toDateString();
+                if (isset($daily[$date])) {
+                    $daily[$date][$key]++;
+                }
+                $hours[$local->hour][$key]++;
+                $weekdays[$local->isoWeekday() - 1][$key]++;
+            });
+
+        $links = DB::table('newsletter_link_clicks as link_clicks')
+            ->whereIn('link_clicks.delivery_id', (clone $deliveries)->select('deliveries.id'))
+            ->select('link_clicks.url')->selectRaw('COUNT(*) as clicks')
+            ->groupBy('link_clicks.url')->orderByDesc('clicks')->limit(10)->get()
+            ->map(fn (object $row): array => [
+                'url' => (string) $row->url,
+                'label' => $this->linkLabel((string) $row->url),
+                'clicks' => (int) $row->clicks,
+            ])->all();
+
+        $branchEvents = DB::table('newsletter_tracking_events')
+            ->select('delivery_id')
+            ->selectRaw("MAX(CASE WHEN type = 'open' THEN 1 ELSE 0 END) as opened, MAX(CASE WHEN type = 'click' THEN 1 ELSE 0 END) as clicked")
+            ->groupBy('delivery_id');
+        $branches = DB::table('newsletter_delivery_branches as delivery_branches')
+            ->joinSub((clone $deliveries)->select('deliveries.id'), 'scoped', 'scoped.id', '=', 'delivery_branches.delivery_id')
+            ->leftJoinSub($branchEvents, 'delivery_events', 'delivery_events.delivery_id', '=', 'delivery_branches.delivery_id')
+            ->select('delivery_branches.branch_name as name')
+            ->selectRaw('COUNT(*) as recipients, COALESCE(SUM(delivery_events.opened), 0) as opens, COALESCE(SUM(delivery_events.clicked), 0) as clicks')
+            ->groupBy('delivery_branches.branch_name')->orderByDesc('recipients')->get()
+            ->map(fn (object $row): array => [
+                'name' => (string) $row->name,
+                'recipients' => (int) $row->recipients,
+                'opens' => (int) $row->opens,
+                'clicks' => (int) $row->clicks,
+            ])->all();
+
+        return [
+            'daily' => array_values($daily),
+            'hours' => $hours,
+            'weekdays' => $weekdays,
+            'links' => $links,
+            'branches' => $branches,
+        ];
+    }
+
+    /** @param ReportFilters $filters */
+    private function filteredDeliveries(array $filters, User $user): Builder
+    {
+        $query = DB::table('newsletter_deliveries as deliveries')
+            ->whereIn('deliveries.newsletter_run_id', $this->baseRunsQuery($filters, $user)->select('runs.id'))
+            ->whereIn('deliveries.status', ['accepted', 'delivered']);
+        $this->applyDeliveryFilters($query, $filters, $user);
+
+        return $query;
+    }
+
+    private function linkLabel(string $url): string
+    {
+        $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+        $path = (string) parse_url($url, PHP_URL_PATH);
+        if (in_array($host, ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com'], true)) {
+            return 'WhatsApp'.($path !== '' && $path !== '/' ? ' · '.ltrim($path, '/') : '');
+        }
+
+        $host = preg_replace('/^www\./', '', $host) ?? $host;
+
+        return $path === '' || $path === '/' ? $host : $host.$path;
     }
 
     /** @param ReportFilters $filters */

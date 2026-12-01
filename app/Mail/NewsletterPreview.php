@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Domain\Campaigns\TrackedLinks;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -33,6 +34,8 @@ class NewsletterPreview extends Mailable
         private ?string $preferencesUrl = null,
         private ?string $compiledHtml = null,
         private ?string $plainText = null,
+        private bool $test = false,
+        private ?string $clickTrackingUrl = null,
     ) {
         $this->onQueue('mail');
     }
@@ -47,7 +50,7 @@ class NewsletterPreview extends Mailable
             replyTo: filled($identity?->reply_to_email)
                 ? [new Address($identity->reply_to_email)]
                 : [],
-            subject: ($this->simulation ? '[SIMULACIÓN] ' : '[PRUEBA] ').$this->headline,
+            subject: ($this->simulation ? '[SIMULACIÓN] ' : ($this->test ? '[PRUEBA] ' : '')).$this->headline,
         );
         if ($this->unsubscribeUrl !== null) {
             $url = $this->unsubscribeUrl;
@@ -115,11 +118,18 @@ class NewsletterPreview extends Mailable
             || preg_match('/<\/body\s*>/i', $this->compiledHtml, $close, PREG_OFFSET_CAPTURE) !== 1) {
             throw new \UnexpectedValueException('Compiled MJML did not produce a document body.');
         }
+        $compiledHtml = $this->clickTrackingUrl === null
+            ? $this->compiledHtml
+            : app(TrackedLinks::class)->rewrite($this->compiledHtml, $this->clickTrackingUrl);
+        if ($compiledHtml !== $this->compiledHtml) {
+            preg_match('/<body\b[^>]*>/i', $compiledHtml, $body, PREG_OFFSET_CAPTURE);
+            preg_match('/<\/body\s*>/i', $compiledHtml, $close, PREG_OFFSET_CAPTURE);
+        }
         $bodyEnd = $close[0][1];
 
-        return substr($this->compiledHtml, 0, $body[0][1] + strlen($body[0][0]))
-            .$prefix.substr($this->compiledHtml, $body[0][1] + strlen($body[0][0]), $bodyEnd - ($body[0][1] + strlen($body[0][0])))
-            .$footer.substr($this->compiledHtml, $bodyEnd);
+        return substr($compiledHtml, 0, $body[0][1] + strlen($body[0][0]))
+            .$prefix.substr($compiledHtml, $body[0][1] + strlen($body[0][0]), $bodyEnd - ($body[0][1] + strlen($body[0][0])))
+            .$footer.substr($compiledHtml, $bodyEnd);
     }
 
     private function organizationIdentity(): ?stdClass

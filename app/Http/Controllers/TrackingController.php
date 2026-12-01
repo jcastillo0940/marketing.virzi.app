@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Campaigns\TrackedLinks;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -28,22 +30,39 @@ class TrackingController extends Controller
         ]);
     }
 
-    public function click(string $token): RedirectResponse
+    public function click(Request $request, string $token, TrackedLinks $links): RedirectResponse
     {
         $delivery = $this->delivery($token);
         $content = json_decode($delivery->content, true, flags: JSON_THROW_ON_ERROR);
         $content = $delivery->variant_key === null
             ? $content
             : ($content['variants'][$delivery->variant_key] ?? $content);
-        $destination = $content['link']['url'] ?? null;
+
+        $index = $request->query('l');
+        $linkIndex = null;
+        if (is_string($index) && ctype_digit($index) && is_string($content['compiled_html'] ?? null)) {
+            $linkIndex = (int) $index;
+            $destination = $links->destination($content['compiled_html'], $linkIndex);
+        } else {
+            $destination = $content['link']['url'] ?? null;
+        }
         abort_unless(is_string($destination) && filter_var($destination, FILTER_VALIDATE_URL)
             && parse_url($destination, PHP_URL_SCHEME) === 'https', 404);
 
+        $time = now();
         DB::table('newsletter_tracking_events')->insertOrIgnore([
             'delivery_id' => $delivery->id,
             'type' => 'click',
-            'first_seen_at' => now(),
+            'first_seen_at' => $time,
         ]);
+        if ($linkIndex !== null) {
+            DB::table('newsletter_link_clicks')->insertOrIgnore([
+                'delivery_id' => $delivery->id,
+                'link_index' => $linkIndex,
+                'url' => mb_substr($destination, 0, 2048),
+                'first_seen_at' => $time,
+            ]);
+        }
 
         return redirect()->away($destination);
     }

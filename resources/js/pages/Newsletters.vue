@@ -621,11 +621,6 @@ function deleteTemplate(templateId: number, name: string) {
                     >
                         {{ form.errors.mjml_source }}
                     </p>
-                    <p v-if="form.track_clicks" class="text-amber-700">
-                        La medición de clics solo cubre el botón del editor
-                        sencillo. Desactívala o vuelve al editor sencillo antes
-                        de programar.
-                    </p>
                 </div>
                 <label class="block space-y-1"
                     ><span>Asunto</span
@@ -693,7 +688,7 @@ function deleteTemplate(templateId: number, name: string) {
                     </label>
                     <label class="flex items-start gap-2">
                         <input v-model="form.track_clicks" type="checkbox" />
-                        <span>Medir clics en el botón del newsletter.</span>
+                        <span>Medir clics en los botones y enlaces del newsletter.</span>
                     </label>
                 </fieldset>
                 <fieldset

@@ -86,7 +86,7 @@ class CampaignReportTest extends TestCase
         $this->assertNotNull(DB::table('newsletter_deliveries')->where('id', $delivery)->value('unsubscribed_at'));
     }
 
-    public function test_analyst_sees_aggregate_metrics_and_undelivered_rates_as_not_available(): void
+    public function test_analyst_sees_aggregate_metrics_with_rates_based_on_accepted_messages_without_delivery_receipts(): void
     {
         $run = $this->makeRun('Reporte privado');
         $this->makeDelivery($run, 'hidden@example.test', 'accepted', 'female');
@@ -104,9 +104,13 @@ class CampaignReportTest extends TestCase
                 ->where('summary.delivered_confirmed', 0)
                 ->where('summary.unique_opens', 1)
                 ->where('summary.unique_clicks', 1)
-                ->where('summary.open_rate', null)
-                ->where('summary.ctr', null)
-                ->has('runs.data', 1));
+                ->where('summary.rate_base', 'accepted')
+                ->where('summary.open_rate', 100)
+                ->where('summary.ctr', 100)
+                ->where('summary.ctor', 100)
+                ->has('runs.data', 1)
+                ->where('insights.hours.'.now('America/Panama')->hour.'.opens', 1)
+                ->where('insights.hours.'.now('America/Panama')->hour.'.clicks', 1));
 
         $this->assertStringNotContainsString('hidden@example.test', $response->getContent());
     }
@@ -120,6 +124,38 @@ class CampaignReportTest extends TestCase
             ->get('/reports')
             ->assertOk()
             ->assertInertia(fn ($page) => $page->where('summary.eligible', 0)->has('runs.data', 0));
+    }
+
+    public function test_report_insights_break_down_link_clicks_and_branch_engagement(): void
+    {
+        $run = $this->makeRun('Navidad');
+        $first = $this->makeDelivery($run, 'one@example.test', 'accepted', 'female');
+        $second = $this->makeDelivery($run, 'two@example.test', 'accepted', 'male');
+        DB::table('newsletter_delivery_branches')->insert([
+            ['delivery_id' => $first, 'branch_id' => null, 'branch_code' => 'STG', 'branch_name' => 'Santiago'],
+            ['delivery_id' => $second, 'branch_id' => null, 'branch_code' => 'ARR', 'branch_name' => 'Arraiján'],
+        ]);
+        DB::table('newsletter_tracking_events')->insert([
+            ['delivery_id' => $first, 'type' => 'open', 'first_seen_at' => now()],
+            ['delivery_id' => $first, 'type' => 'click', 'first_seen_at' => now()],
+        ]);
+        DB::table('newsletter_link_clicks')->insert([
+            ['delivery_id' => $first, 'link_index' => 0, 'url' => 'https://wa.me/50760000000', 'first_seen_at' => now()],
+        ]);
+        $today = now('America/Panama')->toDateString();
+
+        $this->actingAs(User::factory()->create(['role' => 'analyst']))
+            ->get("/reports?from={$today}&to={$today}")
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('Reports')
+                ->where('summary.open_rate', 50)
+                ->has('insights.daily', 1)
+                ->where('insights.daily.0.opens', 1)
+                ->where('insights.links.0.label', 'WhatsApp · 50760000000')
+                ->where('insights.links.0.clicks', 1)
+                ->has('insights.branches', 2)
+                ->where('insights.branches', fn ($branches) => collect($branches)->firstWhere('name', 'Santiago')['opens'] === 1
+                    && collect($branches)->firstWhere('name', 'Arraiján')['opens'] === 0));
     }
 
     public function test_report_rejects_an_inverted_date_range(): void

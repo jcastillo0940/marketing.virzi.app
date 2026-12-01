@@ -178,6 +178,7 @@ class NewsletterController extends Controller
             contentBlocks: $contentBlocks,
             compiledHtml: $draft->compiled_html ?? null,
             plainText: $draft->plain_text ?? null,
+            test: true,
         ));
 
         return to_route('newsletters.show', $newsletter);
