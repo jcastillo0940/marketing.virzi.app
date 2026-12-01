@@ -329,7 +329,7 @@ class CampaignReport
         $query = DB::table('newsletter_deliveries as deliveries')
             ->select('deliveries.newsletter_run_id')
             ->selectRaw(<<<'SQL'
-                COUNT(*) as eligible,
+                SUM(CASE WHEN deliveries.status <> 'cancelled' THEN 1 ELSE 0 END) as eligible,
                 SUM(CASE WHEN deliveries.status IN ('accepted', 'delivered') THEN 1 ELSE 0 END) as accepted,
                 SUM(CASE WHEN deliveries.status = 'delivered' THEN 1 ELSE 0 END) as delivered_confirmed,
                 SUM(CASE WHEN deliveries.unsubscribed_at IS NOT NULL THEN 1 ELSE 0 END) as unsubscribes,

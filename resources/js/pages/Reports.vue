@@ -80,8 +80,10 @@ const runRows = computed(() =>
         return { ...row, sent: row.delivered_confirmed > 0 ? row.delivered_confirmed : row.accepted };
     }),
 );
-function people(count: number, verb: string): string {
-    return `${nf.format(count)} ${count === 1 ? 'persona' : 'personas'} ${verb}`;
+function people(count: number, verb: '' | 'open' | 'click' = ''): string {
+    const verbs = { '': ['', ''], open: ['abrió', 'abrieron'], click: ['hizo clic', 'hicieron clic'] } as const;
+    const [one, many] = verbs[verb];
+    return `${nf.format(count)} ${count === 1 ? `persona ${one}` : `personas ${many}`}`.trim();
 }
 
 const draft = ref({ ...props.filters });
@@ -228,14 +230,14 @@ const kpis = computed(() => [
         key: 'open',
         title: 'Tasa de apertura',
         value: percent(s.value.open_rate),
-        detail: people(s.value.unique_opens, 'abrieron'),
+        detail: people(s.value.unique_opens, 'open'),
         bar: s.value.open_rate,
     },
     {
         key: 'ctr',
         title: 'Tasa de clics (CTR)',
         value: percent(s.value.ctr),
-        detail: people(s.value.unique_clicks, 'hicieron clic'),
+        detail: people(s.value.unique_clicks, 'click'),
         bar: s.value.ctr,
     },
     {
@@ -751,14 +753,14 @@ function printReport() {
                                     <span class="h-1.5 w-16 rounded-full bg-muted"><span class="block h-full rounded-full bg-[var(--viz-1)]" :style="{ width: `${Math.min(100, rate(run.unique_opens, run.sent) ?? 0)}%` }" /></span>
                                     <span class="tabular-nums">{{ percent(rate(run.unique_opens, run.sent)) }}</span>
                                 </div>
-                                <span class="text-xs text-muted-foreground">{{ people(run.unique_opens, '') }}</span>
+                                <span class="text-xs text-muted-foreground">{{ people(run.unique_opens) }}</span>
                             </td>
                             <td class="px-3 py-3">
                                 <div class="flex items-center gap-2">
                                     <span class="h-1.5 w-16 rounded-full bg-muted"><span class="block h-full rounded-full bg-[var(--viz-2)]" :style="{ width: `${Math.min(100, rate(run.unique_clicks, run.sent) ?? 0)}%` }" /></span>
                                     <span class="tabular-nums">{{ percent(rate(run.unique_clicks, run.sent)) }}</span>
                                 </div>
-                                <span class="text-xs text-muted-foreground">{{ people(run.unique_clicks, '') }}</span>
+                                <span class="text-xs text-muted-foreground">{{ people(run.unique_clicks) }}</span>
                             </td>
                             <td class="px-5 py-3 text-right tabular-nums">{{ nf.format(run.unsubscribes) }}</td>
                         </tr>
@@ -810,14 +812,6 @@ function printReport() {
     --viz-axis: #737373;
     --viz-surface: #ffffff;
 }
-:global(.dark) .report {
-    --viz-1: #338ced;
-    --viz-1-soft: #24507f;
-    --viz-2: #e76624;
-    --viz-grid: #2e2e2e;
-    --viz-axis: #9c9c9c;
-    --viz-surface: #0a0a0a;
-}
 .viz-grid line {
     stroke: var(--viz-grid);
     stroke-width: 1;
@@ -860,5 +854,16 @@ function printReport() {
     details {
         display: block;
     }
+}
+</style>
+
+<style>
+.dark .report {
+    --viz-1: #338ced;
+    --viz-1-soft: #24507f;
+    --viz-2: #e76624;
+    --viz-grid: #2e2e2e;
+    --viz-axis: #9c9c9c;
+    --viz-surface: #0a0a0a;
 }
 </style>
